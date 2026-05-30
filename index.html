@@ -17,6 +17,7 @@
             <my-button id="sort-desc">Sort DESC</my-button>
             <my-button id="randomize">Randomize</my-button>
             <my-button id="latinize">Latinize</my-button>
+            <my-button id="title-case">Title Case</my-button>
         </div>
         <div class="flex gap-4 mt-4">
             <my-button id="copy">Copy</my-button>
@@ -37,6 +38,7 @@
     <script src="lib/qs.js"></script>
     <script src="lib/on.js"></script>
     <script src="lib/latinize.js"></script>
+    <script src="lib/titleCase.js"></script>
 
     <script>
         function compareLatinized(a, b, dir = -1) {
@@ -80,6 +82,9 @@
             });
             on("#latinize", "click", () => {
                 textarea.value = latinize(textarea.value);
+            });
+            on("#title-case", "click", () => {
+                textarea.value = titleCase(textarea.value);
             });
             on("#copy", "click", () => {
                 navigator.clipboard.writeText(textarea.value);
