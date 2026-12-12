@@ -10,16 +10,22 @@
 
 <body class="bg-slate-100">
 
-    <div class="p-4">
+    <div class="p-4 w-fit">
         <textarea class="px-2 py-1 rounded w-[400px] h-[300px] border block" placeholder="text"></textarea>
-        <div class="flex gap-4 mt-4">
-            <my-button id="sort-asc">Sort ASC</my-button>
-            <my-button id="sort-desc">Sort DESC</my-button>
-            <my-button id="randomize">Randomize</my-button>
-            <my-button id="latinize">Latinize</my-button>
-            <my-button id="title-case">Title Case</my-button>
+        <div class="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-4 mt-4">
+            <span class="text-sm text-slate-500">Reorganize</span>
+            <div class="flex gap-4">
+                <my-button id="sort-asc">Sort ASC</my-button>
+                <my-button id="sort-desc">Sort DESC</my-button>
+                <my-button id="randomize">Randomize</my-button>
+            </div>
+            <span class="text-sm text-slate-500">Transform</span>
+            <div class="flex gap-4">
+                <my-button id="latinize">Latinize</my-button>
+                <my-button id="title-case">Title Case</my-button>
+            </div>
         </div>
-        <div class="flex gap-4 mt-4">
+        <div class="flex gap-4 mt-4 pt-4 border-t border-slate-300">
             <my-button id="copy">Copy</my-button>
             <my-button id="paste">Paste</my-button>
             <my-button id="clear">Clear</my-button>
