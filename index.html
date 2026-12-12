@@ -71,7 +71,7 @@
         function compareLatinized(a, b, dir = -1) {
             const latinA = latinize(a);
             const latinB = latinize(b);
-            return latinA.localeCompare(latinB) * (-dir);
+            return latinA.localeCompare(latinB, undefined, { numeric: true }) * (-dir);
         }
         function shuffle(array) {
             const shuffled = array.slice();
