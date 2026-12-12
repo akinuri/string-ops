@@ -8,9 +8,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = { darkMode: "class" };
-        let savedTheme = localStorage.getItem("theme");
-        let isDark = savedTheme ? savedTheme == "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.classList.toggle("dark", isDark);
+        let systemDark = matchMedia("(prefers-color-scheme: dark)");
+        function applyTheme() {
+            let savedTheme = localStorage.getItem("theme");
+            let isDark = savedTheme ? savedTheme == "dark" : systemDark.matches;
+            document.documentElement.classList.toggle("dark", isDark);
+        }
+        applyTheme();
+        systemDark.addEventListener("change", applyTheme);
     </script>
 </head>
 
@@ -172,7 +177,11 @@
             });
             on("#theme", "click", () => {
                 let isDark = document.documentElement.classList.toggle("dark");
-                localStorage.setItem("theme", isDark ? "dark" : "light");
+                if (isDark == systemDark.matches) {
+                    localStorage.removeItem("theme");
+                } else {
+                    localStorage.setItem("theme", isDark ? "dark" : "light");
+                }
             });
         });
     </script>
