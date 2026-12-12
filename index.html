@@ -40,6 +40,7 @@
             <div class="flex gap-4">
                 <my-button id="latinize">Latinize</my-button>
                 <my-button id="title-case">Title Case</my-button>
+                <my-button id="sentence-case">Sentence case</my-button>
                 <my-button id="slugify">Slugify</my-button>
             </div>
         </div>
@@ -63,6 +64,7 @@
     <script src="lib/on.js"></script>
     <script src="lib/latinize.js"></script>
     <script src="lib/titleCase.js"></script>
+    <script src="lib/sentenceCase.js"></script>
     <script src="lib/slugify.js"></script>
 
     <script>
@@ -110,6 +112,9 @@
             });
             on("#title-case", "click", () => {
                 textarea.value = titleCase(textarea.value);
+            });
+            on("#sentence-case", "click", () => {
+                textarea.value = sentenceCase(textarea.value);
             });
             on("#slugify", "click", () => {
                 textarea.value = slugify(textarea.value);
