@@ -27,21 +27,31 @@
         </svg>
     </button>
 
-    <div class="p-4 w-fit">
-        <textarea class="px-2 py-1 rounded w-[400px] h-[300px] border block dark:bg-slate-700 dark:border-slate-600" placeholder="text"></textarea>
-        <div class="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-4 mt-4">
+    <div class="p-4 box-content w-[480px]">
+        <textarea class="px-2 py-1 rounded w-full h-[300px] border block dark:bg-slate-700 dark:border-slate-600" placeholder="text"></textarea>
+        <div class="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-5 mt-4">
             <span class="text-sm text-slate-500 dark:text-slate-400">Reorganize</span>
-            <div class="flex gap-4">
-                <my-button id="sort-asc">Sort ASC</my-button>
-                <my-button id="sort-desc">Sort DESC</my-button>
-                <my-button id="randomize">Randomize</my-button>
+            <div class="flex flex-col gap-3">
+                <div class="flex flex-wrap gap-x-4 gap-y-2">
+                    <my-button id="sort-asc">Sort ASC</my-button>
+                    <my-button id="sort-desc">Sort DESC</my-button>
+                    <my-button id="reverse">Reverse</my-button>
+                    <my-button id="randomize">Randomize</my-button>
+                </div>
+                <div class="flex flex-wrap gap-x-4 gap-y-2">
+                    <my-button id="remove-duplicates">Remove Duplicates</my-button>
+                    <my-button id="remove-empty">Remove Empty</my-button>
+                </div>
             </div>
             <span class="text-sm text-slate-500 dark:text-slate-400">Transform</span>
-            <div class="flex gap-4">
+            <div class="flex flex-wrap gap-x-4 gap-y-2">
                 <my-button id="latinize">Latinize</my-button>
+                <my-button id="lowercase">lowercase</my-button>
+                <my-button id="uppercase">UPPERCASE</my-button>
                 <my-button id="title-case">Title Case</my-button>
                 <my-button id="sentence-case">Sentence case</my-button>
                 <my-button id="slugify">Slugify</my-button>
+                <my-button id="trim">Trim</my-button>
             </div>
         </div>
         <div class="flex gap-4 mt-4 pt-4 border-t border-slate-300 dark:border-slate-600">
@@ -72,6 +82,14 @@
             const latinA = latinize(a);
             const latinB = latinize(b);
             return latinA.localeCompare(latinB, undefined, { numeric: true }) * (-dir);
+        }
+        /**
+         * Replaces the textarea value with the result of editing its lines.
+         * @param {HTMLTextAreaElement} textarea
+         * @param {(lines: string[]) => string[]} edit
+         */
+        function editLines(textarea, edit) {
+            textarea.value = edit(textarea.value.split(/\r?\n/)).join("\n");
         }
         function shuffle(array) {
             const shuffled = array.slice();
@@ -106,6 +124,24 @@
                 lines = shuffle(lines);
                 output = lines.join("\n");
                 textarea.value = output;
+            });
+            on("#reverse", "click", () => {
+                editLines(textarea, (lines) => lines.reverse());
+            });
+            on("#remove-duplicates", "click", () => {
+                editLines(textarea, (lines) => [...new Set(lines)]);
+            });
+            on("#remove-empty", "click", () => {
+                editLines(textarea, (lines) => lines.filter((line) => line.trim() != ""));
+            });
+            on("#lowercase", "click", () => {
+                textarea.value = textarea.value.toLowerCase();
+            });
+            on("#uppercase", "click", () => {
+                textarea.value = textarea.value.toUpperCase();
+            });
+            on("#trim", "click", () => {
+                editLines(textarea, (lines) => lines.map((line) => line.trim().replace(/[ \t]+/g, " ")));
             });
             on("#latinize", "click", () => {
                 textarea.value = latinize(textarea.value);
