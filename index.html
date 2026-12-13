@@ -22,14 +22,14 @@
 <body class="bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100">
 
     <div class="p-4 mx-auto box-content max-w-[560px]">
-        <div class="flex gap-4">
-            <textarea class="px-2 py-1 rounded flex-1 min-w-0 h-[300px] border block dark:bg-slate-700 dark:border-slate-600" placeholder="text"></textarea>
-            <div class="flex flex-col gap-2">
+        <div class="flex flex-col sm:flex-row gap-4">
+            <textarea class="px-2 py-1 rounded w-full sm:flex-1 min-w-0 h-[300px] border block dark:bg-slate-700 dark:border-slate-600" placeholder="text"></textarea>
+            <div class="flex sm:flex-col gap-2">
                 <my-button id="copy" class="bg-[linear-gradient(rgb(34_197_94/0.1),rgb(34_197_94/0.1))]">Copy</my-button>
                 <my-button id="paste" class="bg-[linear-gradient(rgb(59_130_246/0.1),rgb(59_130_246/0.1))]">Paste</my-button>
                 <my-button id="clear" class="bg-[linear-gradient(rgb(239_68_68/0.1),rgb(239_68_68/0.1))]">Clear</my-button>
                 <button id="theme" title="Toggle dark mode"
-                    class="mt-auto self-start p-1.5 rounded bg-slate-300 hover:bg-slate-400/60 active:bg-slate-400/80 dark:bg-slate-600 dark:hover:bg-slate-500 dark:active:bg-slate-500/80">
+                    class="ml-auto sm:ml-0 sm:mt-auto self-start p-1.5 rounded bg-slate-300 hover:bg-slate-400/60 active:bg-slate-400/80 dark:bg-slate-600 dark:hover:bg-slate-500 dark:active:bg-slate-500/80">
                     <svg class="w-5 h-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
                     </svg>
@@ -40,7 +40,7 @@
                 </button>
             </div>
         </div>
-        <div class="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-8 mt-8">
+        <div class="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-8 mt-8 pt-8 border-t border-slate-300 dark:border-slate-600 sm:pt-0 sm:border-t-0">
             <span class="text-sm text-slate-500 dark:text-slate-400">Reorganize</span>
             <div class="flex flex-col gap-3">
                 <div class="flex flex-wrap gap-x-4 gap-y-2">
